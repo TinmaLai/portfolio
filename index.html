@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Tin's Portfolio — Interactive 2D World</title>
+    <meta name="description" content="Interactive 2D top-down pixel-art portfolio." />
+    <link rel="icon" href="/assets/favicon.png" type="image/png" />
+    <link rel="stylesheet" href="/src/styles/main.css" />
+    <link rel="stylesheet" href="/src/styles/hud.css" />
+
+  </head>
+  <body>
+    <div id="app"></div>
+
+    <!-- Dialog Modal -->
+    <div id="dialog-overlay">
+      <div id="dialog-box">
+        <div id="dialog-header">
+          <span id="dialog-icon">💼</span>
+          <span id="dialog-title">TITLE</span>
+          <button id="dialog-close" title="Close [Esc]">✕</button>
+        </div>
+        <div id="dialog-body"></div>
+      </div>
+    </div>
+
+    <!-- HUD -->
+    <div id="hud-hint">Press <kbd>E</kbd> to interact</div>
+    <button id="sound-btn" title="Toggle Sound [M]">🔊</button>
+    <button id="help-btn" title="Help [H]">?</button>
+
+    <div id="help-popup">
+      <h4>⌨️ CONTROLS</h4>
+      <div class="help-row"><span>Move</span><span><kbd>WASD</kbd> / <kbd>↑↓←→</kbd></span></div>
+      <div class="help-row"><span>Interact</span><span><kbd>E</kbd> / <kbd>Space</kbd></span></div>
+      <div class="help-row"><span>Close</span><span><kbd>Esc</kbd></span></div>
+      <div class="help-row"><span>Sound</span><span><kbd>M</kbd></span></div>
+      <div class="help-row"><span>Help</span><span><kbd>H</kbd></span></div>
+    </div>
+
+    <!-- Progress dots -->
+    <div id="progress-bar">
+      <div class="progress-dot" data-section="about"      title="About"></div>
+      <div class="progress-dot" data-section="skills"     title="Skills"></div>
+      <div class="progress-dot" data-section="projects"   title="Projects"></div>
+      <div class="progress-dot" data-section="experience" title="Experience"></div>
+      <div class="progress-dot" data-section="contact"    title="Contact"></div>
+    </div>
+
+    <!-- Mobile Controls -->
+    <div id="mobile-controls">
+      <div id="joystick-zone">
+        <div id="joystick-base">
+          <div id="joystick-knob"></div>
+        </div>
+      </div>
+      <button id="interact-btn">E<br>ACT</button>
+    </div>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

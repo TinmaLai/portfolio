@@ -1,0 +1,249 @@
+/* ── Reset & Base ── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  background: #0a0a0f;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100vw;
+  height: 100vh;
+  min-height: 100vh;
+  overflow: hidden;
+  font-family: 'Courier New', monospace;
+}
+
+/* Kaplay injects the canvas into this div. It must fill the viewport so
+   the `stretch` + `letterbox` options can scale the 640x384 game up to
+   fit the actual screen size (otherwise the canvas stays at its native
+   640x384 CSS size and looks tiny on large monitors). */
+#app {
+  width: 100vw;
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+canvas {
+  display: block;
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+}
+
+/* ── Dialog Overlay ── */
+#dialog-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(0, 0, 0, 0.6);
+  backdrop-filter: blur(6px);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.25s ease;
+}
+#dialog-overlay.active {
+  opacity: 1;
+  pointer-events: all;
+}
+
+#dialog-box {
+  position: relative;
+  width: min(720px, 94vw);
+  max-height: 82vh;
+  background: linear-gradient(135deg, rgba(13,13,28,0.98), rgba(20,18,50,0.98));
+  border: 2px solid rgba(130,100,255,0.55);
+  border-radius: 12px;
+  box-shadow:
+    0 0 0 1px rgba(130,100,255,0.15),
+    0 0 50px rgba(100,80,255,0.25),
+    inset 0 1px 0 rgba(255,255,255,0.06);
+  overflow: hidden;
+  transform: scale(0.9) translateY(20px);
+  transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+#dialog-overlay.active #dialog-box {
+  transform: scale(1) translateY(0);
+}
+#dialog-box::before, #dialog-box::after {
+  content: '';
+  position: absolute;
+  width: 8px; height: 8px;
+  background: #8264ff;
+  border-radius: 1px;
+}
+#dialog-box::before { top: 6px; left: 6px; }
+#dialog-box::after  { bottom: 6px; right: 6px; }
+
+#dialog-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 18px 24px 14px;
+  border-bottom: 1px solid rgba(130,100,255,0.2);
+  background: rgba(130,100,255,0.06);
+}
+#dialog-icon { font-size: 26px; filter: drop-shadow(0 0 8px currentColor); }
+#dialog-title {
+  font-size: clamp(10px, 2.2vw, 14px);
+  color: #c4b5fd;
+  letter-spacing: 0.08em;
+  text-shadow: 0 0 12px rgba(196,181,253,0.5);
+  flex: 1;
+  font-family: 'Courier New', monospace;
+  font-weight: bold;
+}
+#dialog-close {
+  background: none;
+  border: 1px solid rgba(130,100,255,0.35);
+  color: #a89be8;
+  width: 30px; height: 30px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 13px;
+  display: flex; align-items: center; justify-content: center;
+  transition: all 0.15s;
+}
+#dialog-close:hover {
+  background: rgba(130,100,255,0.2);
+  color: #fff;
+  border-color: #8264ff;
+}
+
+#dialog-body {
+  padding: 24px;
+  overflow-y: auto;
+  max-height: calc(82vh - 120px);
+  scrollbar-width: thin;
+  scrollbar-color: rgba(130,100,255,0.4) transparent;
+  color: #d1d5db;
+  font-size: clamp(9px, 1.6vw, 12px);
+  line-height: 1.9;
+  font-family: 'Courier New', monospace;
+}
+#dialog-body::-webkit-scrollbar { width: 5px; }
+#dialog-body::-webkit-scrollbar-thumb {
+  background: rgba(130,100,255,0.4);
+  border-radius: 3px;
+}
+
+
+/* ── About ── */
+.about-grid { display: flex; gap: 24px; align-items: flex-start; flex-wrap: wrap; }
+.about-avatar {
+  width: 88px; height: 88px;
+  border-radius: 8px;
+  border: 2px solid rgba(130,100,255,0.5);
+  image-rendering: pixelated;
+  background: rgba(130,100,255,0.1);
+  flex-shrink: 0;
+  font-size: 52px;
+  display: flex; align-items: center; justify-content: center;
+}
+.about-info h2 { font-size: clamp(10px, 2vw, 14px); color: #e9d5ff; margin-bottom: 6px; }
+.about-title { color: #8264ff; font-size: clamp(8px, 1.4vw, 10px); margin-bottom: 12px; letter-spacing: 0.1em; }
+.about-bio { color: #9ca3af; line-height: 2; font-size: clamp(8px, 1.4vw, 10px); }
+.about-links { margin-top: 14px; display: flex; gap: 8px; flex-wrap: wrap; }
+
+/* ── Skills ── */
+.skills-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 16px; }
+.skill-category h3 {
+  color: #c4b5fd; font-size: clamp(8px, 1.3vw, 10px);
+  margin-bottom: 10px; padding-bottom: 6px;
+  border-bottom: 1px solid rgba(130,100,255,0.25);
+}
+.skill-item { margin-bottom: 10px; }
+.skill-item label {
+  display: flex; justify-content: space-between;
+  color: #d1d5db; font-size: clamp(7px, 1.2vw, 9px); margin-bottom: 5px;
+}
+.skill-bar { height: 6px; background: rgba(255,255,255,0.08); border-radius: 3px; overflow: hidden; }
+.skill-bar-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #6d28d9, #8264ff, #a78bfa);
+  border-radius: 3px;
+  width: 0%;
+  transition: width 0.9s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* ── Projects ── */
+.projects-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(270px, 1fr)); gap: 16px; }
+.project-card {
+  background: rgba(130,100,255,0.05);
+  border: 1px solid rgba(130,100,255,0.18);
+  border-radius: 8px; padding: 16px;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+.project-card:hover {
+  border-color: rgba(130,100,255,0.5);
+  box-shadow: 0 0 20px rgba(130,100,255,0.12);
+}
+.project-emoji { font-size: 28px; margin-bottom: 8px; }
+.project-name { color: #e9d5ff; font-size: clamp(8px, 1.5vw, 11px); margin-bottom: 6px; }
+.project-desc { color: #9ca3af; font-size: clamp(7px, 1.2vw, 9px); line-height: 1.8; margin-bottom: 10px; }
+.project-tags { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 12px; }
+.tag {
+  background: rgba(130,100,255,0.14);
+  border: 1px solid rgba(130,100,255,0.28);
+  color: #a78bfa; padding: 2px 7px;
+  border-radius: 4px; font-size: clamp(6px, 1vw, 8px);
+}
+.project-links { display: flex; gap: 8px; }
+.btn-link {
+  flex: 1; padding: 6px 10px; border-radius: 5px;
+  font-size: clamp(6px, 1.1vw, 8px); text-decoration: none;
+  text-align: center; font-family: inherit; cursor: pointer;
+  border: 1px solid rgba(130,100,255,0.4); color: #c4b5fd;
+  background: rgba(130,100,255,0.1); transition: all 0.15s;
+}
+.btn-link:hover { background: rgba(130,100,255,0.25); color: #fff; }
+.btn-link.primary { background: rgba(130,100,255,0.22); border-color: rgba(130,100,255,0.55); }
+
+/* ── Experience ── */
+.exp-timeline { position: relative; padding-left: 22px; }
+.exp-timeline::before {
+  content: ''; position: absolute;
+  left: 6px; top: 0; bottom: 0;
+  width: 2px;
+  background: linear-gradient(to bottom, #8264ff, transparent);
+}
+.exp-item {
+  position: relative; margin-bottom: 22px;
+  padding: 14px 16px;
+  background: rgba(130,100,255,0.05);
+  border: 1px solid rgba(130,100,255,0.15); border-radius: 8px;
+}
+.exp-item::before {
+  content: ''; position: absolute;
+  left: -19px; top: 18px;
+  width: 10px; height: 10px;
+  background: #8264ff; border-radius: 50%;
+  box-shadow: 0 0 8px #8264ff;
+}
+.exp-role { color: #e9d5ff; font-size: clamp(8px, 1.5vw, 11px); margin-bottom: 4px; }
+.exp-company { color: #8264ff; font-size: clamp(7px, 1.2vw, 9px); margin-bottom: 4px; }
+.exp-period { color: #6b7280; font-size: clamp(6px, 1.1vw, 8px); margin-bottom: 8px; }
+.exp-desc { color: #9ca3af; font-size: clamp(7px, 1.2vw, 9px); line-height: 1.8; }
+.exp-tags { margin-top: 8px; display: flex; flex-wrap: wrap; gap: 5px; }
+
+/* ── Contact ── */
+.contact-intro { color: #9ca3af; margin-bottom: 20px; font-size: clamp(8px, 1.4vw, 10px); line-height: 1.9; }
+.contact-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 12px; }
+.contact-item {
+  display: flex; align-items: center; gap: 12px;
+  padding: 14px; background: rgba(130,100,255,0.05);
+  border: 1px solid rgba(130,100,255,0.18); border-radius: 8px;
+  text-decoration: none; transition: all 0.2s;
+}
+.contact-item:hover {
+  background: rgba(130,100,255,0.12);
+  border-color: rgba(130,100,255,0.5);
+  transform: translateY(-2px);
+}
+.contact-icon { font-size: 22px; }
+.contact-info label { display: block; color: #6b7280; font-size: clamp(6px, 1vw, 8px); margin-bottom: 3px; cursor: pointer; }
+.contact-info span { color: #c4b5fd; font-size: clamp(7px, 1.2vw, 9px); }
+
